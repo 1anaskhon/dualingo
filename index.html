@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#087eae">
+  <meta name="description" content="ALGORA — o‘zbek tilida Python dasturlashni o‘yin orqali o‘rganing.">
+  <title>ALGORA — Pythonni o‘rganamiz</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#darslar" aria-label="ALGORA bosh sahifa" data-nav="lessons">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="#0b86b6"/><path d="M10 29c7-1 10-10 18-10 5 0 8 3 10 7-6-2-10 0-14 4-4 3-9 4-14-1Z" fill="#fff"/><path d="m23 22 7-7 1 9Z" fill="#fff"/><path d="m35 26 7 2-7 3Z" fill="#f5b94c"/><path d="M17 15q7-9 15 0v4H17Z" fill="#123c57"/><path d="M18 17h13M21 14l2 4m4-4 2 4" stroke="#f2c66d" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-word">ALGORA</span>
+      </a>
+      <div class="top-stats" aria-label="O‘yin ko‘rsatkichlari">
+        <div class="stat-pill xp-pill" title="Tajriba ballari"><span>✦</span><b id="header-xp">0</b><small>XP</small></div>
+        <div class="stat-pill streak-pill" title="Kundalik seriya"><span>🔥</span><b id="header-streak">0</b></div>
+        <div class="stat-pill hearts-pill" title="Qolgan jonlar"><span id="header-hearts">♥♥♥♥♥</span></div>
+      </div>
+    </header>
+
+    <main id="main-content" class="main-content" tabindex="-1"></main>
+
+    <nav class="bottom-nav" aria-label="Asosiy menyu">
+      <button class="nav-item active" data-nav="lessons" type="button"><span class="nav-icon">⌂</span><span>Darslar</span></button>
+      <button class="nav-item" data-nav="profile" type="button"><span class="nav-icon">◉</span><span>Profil</span></button>
+      <button class="nav-item" data-nav="ranking" type="button"><span class="nav-icon">🏆</span><span>Reyting</span></button>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+
+  <script src="lessons.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

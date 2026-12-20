@@ -1,0 +1,9 @@
+{
+  "name": "algora-python-learning",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ALGORA — o‘zbek tilida Python o‘rganish ilovasi",
+  "scripts": {
+    "serve": "python3 -m http.server 8000"
+  }
+}
