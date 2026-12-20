@@ -1,0 +1,60 @@
+```yaml
+name: ALGORA APK Builder
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Repository yuklash
+        uses: actions/checkout@v4
+
+      - name: Node.js o'rnatish
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Java o'rnatish
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Capacitor o'rnatish
+        run: |
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+
+      - name: Capacitor sozlash
+        run: |
+          if [ ! -f capacitor.config.json ]; then
+            npx cap init ALGORA uz.algora.app --web-dir .
+          fi
+
+      - name: Android platforma
+        run: |
+          npx cap add android
+
+      - name: Web fayllarni sinxronlash
+        run: |
+          npx cap sync android
+
+      - name: APK yaratish
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: APK yuklash
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALGORA-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
